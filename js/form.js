@@ -1,3 +1,6 @@
+import { resetScale } from './scale.js';
+import { resetEffects } from './effect.js';
+
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_REGEX = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -32,6 +35,8 @@ const hasUniqueTags = (value) => {
 };
 
 const closeUploadModal = () => {
+  resetScale();
+  resetEffects();
   uploadForm.reset();
   pristine.reset();
   uploadOverlay.classList.add('hidden');
@@ -60,6 +65,7 @@ const onFieldKeydown = (evt) => {
 
 const onFileInputChange = () => {
   openUploadModal();
+  resetScale();
 };
 
 const onCancelButtonClick = () => {
